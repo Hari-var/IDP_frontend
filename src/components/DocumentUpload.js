@@ -59,6 +59,7 @@ const DocumentUpload = ({ onProcess }) => {
         console.log('[info] : Processing file -> ', file.name);
         const response = await fetch('https://enzymolytic-cristiano-wartier.ngrok-free.dev/process/', {
           method: 'POST',
+          headers: { 'ngrok-skip-browser-warning': '1' },
           body: formData
         });
         

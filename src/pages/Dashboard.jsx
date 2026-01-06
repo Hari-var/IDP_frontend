@@ -40,8 +40,12 @@ export default function Dashboard() {
     setLoading(true);
     
     Promise.all([
-      fetch('http://localhost:8000/get_doc_types/').then(res => res.json()),
-      fetch('http://localhost:8000/get_avg_processing_time/').then(res => res.json())
+      fetch(' https://enzymolytic-cristiano-wartier.ngrok-free.dev/get_doc_types/', {
+        headers: { 'ngrok-skip-browser-warning': '1' }
+      }).then(res => res.json()),
+      fetch(' https://enzymolytic-cristiano-wartier.ngrok-free.dev/get_avg_processing_time/', {
+        headers: { 'ngrok-skip-browser-warning': '1' }
+      }).then(res => res.json())
     ])
       .then(([docTypes, avgTime]) => {
         const freqData = docTypes.map((r) => ({

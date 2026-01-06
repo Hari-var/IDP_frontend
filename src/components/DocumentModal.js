@@ -18,7 +18,9 @@ const DocumentModal = ({ id, onClose }) => {
     }
     setLoading(true);
     console.log('[info] : Fetching document details for ID -> ', id);
-    fetch(`https://enzymolytic-cristiano-wartier.ngrok-free.dev/get_details_by_id/${id}`)
+    fetch(`https://enzymolytic-cristiano-wartier.ngrok-free.dev/get_details_by_id/${id}`, {
+      headers: { 'ngrok-skip-browser-warning': '1' }
+    })
       .then((res) => res.json())
       .then((data) => {
         const mapped = {
