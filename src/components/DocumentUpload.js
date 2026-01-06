@@ -57,7 +57,7 @@ const DocumentUpload = ({ onProcess }) => {
         formData.append('file', file);
 
         console.log('[info] : Processing file -> ', file.name);
-        const response = await fetch('http://localhost:8000/process/', {
+        const response = await fetch('http://20.172.162.208:8000/process/', {
           method: 'POST',
           body: formData
         });
