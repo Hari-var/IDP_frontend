@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap');
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 3rem;
+  background: #f8f8f8;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+  font-family: 'Manrope', sans-serif;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sidebar-toggle {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  color: #303030;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.sidebar-toggle:hover {
+  background: #e8e8e8;
+}
+
+.logo {
+  height: 40px;
+}
+
+.header-content {
+  text-align: center;
+  flex: 1;
+  margin: 0 2rem;
+}
+
+.header-right {
+  width: 40px;
+}
+
+.app-header h1 {
+  font-size: 2.2rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  background: linear-gradient(135deg, #056bfc, #3fd534);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+.app-header p {
+  color: #303030;
+  font-size: 1rem;
+  font-weight: 400;
+  margin: 0;
+}

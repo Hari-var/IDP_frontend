@@ -1,0 +1,195 @@
+/* Font import */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap');
+
+:root{
+  --brand-green: #3fd534;
+  --brand-blue: #056bfc;
+  --brand-yellow: #fabd00;
+  --text-dark: #303030;
+  --bg-light: #f8f8f8;
+  --muted: #e9f2ff;
+  --card-bg: #ffffff;
+  --soft-red: #ffccd0;
+}
+
+.documents-wrapper{
+  font-family: 'Manrope', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  width: 100%;
+  margin: 0;
+  overflow-x: auto;
+}
+
+.documents-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+/* header row */
+.documents-header {
+  background: var(--brand-blue);
+  color: #ffffff;
+}
+
+.documents-header th {
+  padding: 18px 16px;
+  font-weight: 700;
+  font-size: 14px;
+  text-align: left;
+  border: none;
+}
+
+.documents-header .file-col { width: 30%; }
+.documents-header .claim-col { width: 15%; text-align: center; }
+.documents-header .type-col { width: 20%; text-align: center; }
+.documents-header .gw-col { width: 15%; text-align: center; }
+.documents-header .status-col { width: 12%; text-align: center; }
+.documents-header .actions-col { width: 8%; text-align: center; }
+
+/* table rows */
+.document-row {
+  background: linear-gradient(180deg, var(--card-bg) 0%, var(--bg-light) 100%);
+  border: 1px solid rgba(5,107,252,0.04);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.document-row:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(5,107,252,0.1);
+}
+
+.document-row td {
+  padding: 18px 16px;
+  border: none;
+  vertical-align: middle;
+}
+
+/* file column */
+.file-cell {
+  text-align: left;
+}
+
+.file-name {
+  color: var(--text-dark);
+  font-weight: 600;
+  margin-bottom: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: help;
+}
+
+.file-pages {
+  color: #7a8a97;
+  font-size: 13px;
+}
+
+/* centered columns */
+.claim-cell, .type-cell, .gw-cell, .status-cell, .actions-cell {
+  text-align: center;
+}
+
+/* badges */
+.badge {
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 13px;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* claim number */
+.claim-badge {
+  background: rgba(5,107,252,0.08);
+  color: var(--brand-blue);
+  border: 1px solid rgba(5,107,252,0.12);
+  cursor: help;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 120px;
+}
+
+/* doc type */
+.type-badge {
+  background: rgba(5,107,252,0.06);
+  color: var(--brand-blue);
+  padding: 10px 18px;
+  text-align: center;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 180px;
+  cursor: help;
+}
+
+/* gw validated */
+.gw-badge.no {
+  background: var(--soft-red);
+  color: #8b2a35;
+}
+
+.gw-badge.yes {
+  background: rgba(63,213,52,0.12);
+  color: var(--brand-green);
+}
+
+/* status */
+.status-badge {
+  background: rgba(63,213,52,0.06);
+  color: var(--brand-green);
+}
+
+/* view button */
+.view-btn {
+  background: var(--brand-blue);
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(5,107,252,0.12);
+  transition: background 0.2s ease;
+}
+
+.view-btn:hover { 
+  background: #035be0;
+}
+
+/* responsiveness */
+@media (max-width: 768px) {
+  .documents-wrapper {
+    margin-left: 30px;
+  }
+  
+  .documents-table {
+    font-size: 14px;
+  }
+  
+  .documents-header th,
+  .document-row td {
+    padding: 12px 8px;
+  }
+  
+  .file-name {
+    font-size: 13px;
+  }
+  
+  .badge {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+  
+  .view-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}

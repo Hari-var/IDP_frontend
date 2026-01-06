@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap');
+
+.sidebar {
+  width: 250px;
+  background: #f8f8f8;
+  border-right: 1px solid #e0e0e0;
+  padding: 0;
+  font-family: 'Manrope', sans-serif;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.sidebar-toggle-btn {
+  position: absolute;
+  top: 2rem;
+  right: -30px;
+  width: 30px;
+  height: 60px;
+  background: #f8f8f8;
+  border: 1px solid #e0e0e0;
+  border-left: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #303030;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 0 8px 8px 0;
+  z-index: 10;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.toggle-extension {
+  position: absolute;
+  left: -250px;
+  top: 0;
+  width: 250px;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, #f8f8f8 95%);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  clip-path: polygon(0 8px, 8px 0, 100% 0, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+.sidebar-toggle-btn:hover {
+  background: linear-gradient(135deg, #056bfc, #3fd534);
+  color: #fff;
+  box-shadow: 4px 0 12px rgba(5, 107, 252, 0.2);
+}
+
+.sidebar-toggle-btn:hover .toggle-extension {
+  left: -30px;
+  background: linear-gradient(90deg, transparent 0%, rgba(5, 107, 252, 0.1) 50%, rgba(63, 213, 52, 0.1) 95%);
+}
+
+.sidebar-toggle-collapsed {
+  position: fixed;
+  top: calc(2rem + 120px);
+  left: 0;
+  width: 30px;
+  height: 60px;
+  background: #f8f8f8;
+  border: 1px solid #e0e0e0;
+  border-left: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #303030;
+  transition: all 0.3s ease;
+  border-radius: 0 8px 8px 0;
+  z-index: 10;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+}
+
+.sidebar-toggle-collapsed:hover {
+  background: linear-gradient(135deg, #056bfc, #3fd534);
+  color: #fff;
+  transform: translateX(2px);
+  box-shadow: 4px 0 12px rgba(5, 107, 252, 0.2);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  flex: 1;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  text-decoration: none;
+  color: #303030;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.sidebar-link:hover {
+  background: #e8e8e8;
+  transform: translateX(4px);
+}
+
+.sidebar-link.active {
+  background: linear-gradient(135deg, #056bfc, #3fd534);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(5, 107, 252, 0.3);
+}
+
+.sidebar-icon {
+  font-size: 1.2rem;
+}
+
+.sidebar-label {
+  font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    padding: 1rem 0;
+  }
+  
+  .sidebar-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 0 1rem;
+  }
+  
+  .sidebar-link {
+    flex-shrink: 0;
+    min-width: 150px;
+  }
+}
