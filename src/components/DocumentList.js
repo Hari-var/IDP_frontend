@@ -12,7 +12,7 @@ export default function DocumentList({ items }) {
   useEffect(() => {
     setLoading(true);
     console.log(`[info] : fetching ${pageSize*pageNum-(pageSize-1)} to ${pageSize*pageNum} documents`);
-    fetch(`http://20.172.162.208:8000/recent_documents/?page_num=${pageNum}&page_size=${pageSize}`)
+    fetch(`https://enzymolytic-cristiano-wartier.ngrok-free.dev/recent_documents/?page_num=${pageNum}&page_size=${pageSize}`)
       .then(res => res.json())
       .then(data => {
         const mappedDocs = data.map(doc => ({

@@ -18,7 +18,7 @@ const DocumentModal = ({ id, onClose }) => {
     }
     setLoading(true);
     console.log('[info] : Fetching document details for ID -> ', id);
-    fetch(`http://20.172.162.208:8000/get_details_by_id/${id}`)
+    fetch(`https://enzymolytic-cristiano-wartier.ngrok-free.dev/get_details_by_id/${id}`)
       .then((res) => res.json())
       .then((data) => {
         const mapped = {
@@ -30,7 +30,7 @@ const DocumentModal = ({ id, onClose }) => {
           gwValidated: data.id % 2 === 0,
           status: 'Processed',
           overview: data.summary || 'No overview available.',
-          pdfUrl: `http://20.172.162.208:8000/view_document/${data.id}`,
+          pdfUrl: `https://enzymolytic-cristiano-wartier.ngrok-free.dev/view_document/${data.id}`,
           textContent: data.summary || 'No extracted text available.',
           timestamp: data.timestamp,
           source: data.source,
