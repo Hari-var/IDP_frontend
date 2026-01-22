@@ -5,31 +5,9 @@ import "../styles/dashboard.css";
 
 
 
-const avgProcessingData = [
-  { "doc_type": "Proof of Loss Documents", "avg_ms": 15000 },
-  { "doc_type": "Other", "avg_ms": 3500 },
-  { "doc_type": "Subrogation Agreement", "avg_ms": 1200 },
-  { "doc_type": "Litigation", "avg_ms": 18500 },
-  { "doc_type": "Compensation Bill", "avg_ms": 4200 },
-  { "doc_type": "Claim Submission", "avg_ms": 2800 },
-  { "doc_type": "Claim Reports Submission", "avg_ms": 8900 },
-  { "doc_type": "Claim Reports", "avg_ms": 19800 },
-  { "doc_type": "Arbitration", "avg_ms": 950 },
-  { "doc_type": "Legal and Demand Letters", "avg_ms": 6700 }
-];
+const avgProcessingData = [];
 
-const docFrequencyData = [
-  { "doc_type_predicted": "Proof of Loss Documents", "count": 2 },
-  { "doc_type_predicted": "Other", "count": 2 },
-  { "doc_type_predicted": "Subrogation Agreement", "count": 1 },
-  { "doc_type_predicted": "Litigation", "count": 1 },
-  { "doc_type_predicted": "Compensation Bill", "count": 1 },
-  { "doc_type_predicted": "Claim Submission", "count": 1 },
-  { "doc_type_predicted": "Claim Reports Submission", "count": 1 },
-  { "doc_type_predicted": "Claim Reports", "count": 1 },
-  { "doc_type_predicted": "Arbitration", "count": 1 },
-  { "doc_type_predicted": "Legal and Demand Letters", "count": 1 }
-];
+const docFrequencyData = [];
 
 export default function Dashboard() {
   const [freq, setFreq] = useState([]);
@@ -40,26 +18,45 @@ export default function Dashboard() {
     setLoading(true);
     
     Promise.all([
-      fetch(' https://enzymolytic-cristiano-wartier.ngrok-free.dev/get_doc_types/', {
+      fetch('http://localhost:8000/crud_ops/get_doc_types/', {
         headers: { 'ngrok-skip-browser-warning': '1' }
       }).then(res => res.json()),
-      fetch(' https://enzymolytic-cristiano-wartier.ngrok-free.dev/get_avg_processing_time/', {
+      fetch('http://localhost:8000/crud_ops/get_avg_processing_time/', {
         headers: { 'ngrok-skip-browser-warning': '1' }
       }).then(res => res.json())
     ])
       .then(([docTypes, avgTime]) => {
-        const freqData = docTypes.map((r) => ({
-          label: r.doc_type_predicted.trim(),
-          value: r.count
+        console.log('Doc Types Full:', JSON.stringify(docTypes, null, 2));
+        console.log('Avg Time Full:', JSON.stringify(avgTime, null, 2));
+        
+        // Handle both array and wrapped response
+        const docTypesArray = Array.isArray(docTypes) ? docTypes : docTypes.data || [];
+        const avgTimeArray = Array.isArray(avgTime) ? avgTime : avgTime.data || [];
+        
+        console.log('Doc Types Array:', docTypesArray);
+        console.log('Avg Time Array:', avgTimeArray);
+        
+        const freqData = docTypesArray.map((r) => ({
+          label: (r.doc_type_predicted || r.doc_type || 'Unknown').trim(),
+          value: r.count || 0
         }));
-        const avgData = avgTime.map((r) => ({
-          doc_type: r.doc_type_predicted.replace(/Classification Result:\s*/gi, '').trim(),
-          avg_ms: r.avg_time
-        }));
+        
+        const avgData = avgTimeArray.map((r) => {
+          const docType = (r.doc_type_predicted || r.doc_type || 'Unknown');
+          return {
+            doc_type: (typeof docType === 'string' ? docType : String(docType)).replace(/Classification Result:\s*/gi, '').trim(),
+            avg_ms: r.avg_processing_time || r.avg_time || r.avg_ms || 0
+          };
+        });
+        
+        console.log('Processed Freq:', freqData);
+        console.log('Processed Avg:', avgData);
+        
         setFreq(freqData);
         setAvg(avgData);
       })
-      .catch(() => {
+      .catch((err) => {
+        console.error('Fetch error:', err);
         const freqData = docFrequencyData.map((r) => ({
           label: r.doc_type_predicted,
           value: r.count

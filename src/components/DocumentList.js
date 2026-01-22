@@ -12,7 +12,7 @@ export default function DocumentList({ items }) {
   useEffect(() => {
     setLoading(true);
     console.log(`[info] : fetching ${pageSize*pageNum-(pageSize-1)} to ${pageSize*pageNum} documents`);
-    fetch(`https://enzymolytic-cristiano-wartier.ngrok-free.dev/recent_documents/?page_num=${pageNum}&page_size=${pageSize}`, {
+    fetch(`http://localhost:8000/document_data/recent_documents/?page_num=${pageNum}&page_size=${pageSize}`, {
       headers: { 'ngrok-skip-browser-warning': '1' }
     })
       .then(res => res.json())

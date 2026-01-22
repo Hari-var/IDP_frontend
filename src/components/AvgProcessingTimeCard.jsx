@@ -5,8 +5,10 @@ export default function AvgProcessingTimeCard({ data = [] }) {
   const [scale, setScale] = useState('auto');
   const [scrollPosition, setScrollPosition] = useState(0);
   const [hoveredBar, setHoveredBar] = useState(null);
+  
   const max = Math.max(...data.map((d) => d.avg_ms || 0), 1);
   const scaleMax = scale === 'auto' ? max : parseInt(scale);
+  
   const yAxisTicks = [scaleMax, scaleMax * 0.75, scaleMax * 0.5, scaleMax * 0.25, 0];
   const maxScroll = Math.max(0, (data.length * 80) - 400);
 
